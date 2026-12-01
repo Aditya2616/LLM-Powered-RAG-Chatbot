@@ -8,7 +8,7 @@ question must end at the model stage (an empty provider chain raises ``Unavailab
 deterministic answer is genuinely right. On the output side, realistic model answers about the projects must never
 be replaced by a deflection.
 
-The project questions run against an index built from the private sources next to this repository (the résumé,
+The project questions run against an index built from the private sources next to this repository (the resume,
 the corpus export and the ten READMEs) and are skipped where those files are absent (CI); the unit tests at the
 end use the fictional persona and always run.
 """

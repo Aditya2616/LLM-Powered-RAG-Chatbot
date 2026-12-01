@@ -49,7 +49,7 @@ SECTIONS = [
             "5. GenAI Recruiting, LinkedIn Learning\n"
             "6. Intro to AI, LinkedIn Learning\n"
             "7. Technology Job Simulation, Deloitte Australia\n"
-            "(The résumé PDF lists five of these; the site lists all seven.)"
+            "(The resume PDF lists five of these; the site lists all seven.)"
         ),
     },
     {

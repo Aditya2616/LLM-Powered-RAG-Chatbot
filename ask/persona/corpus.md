@@ -6,7 +6,7 @@ This note is for maintainers and is not part of the index.
 - Sam Rivera. Statistics graduate (B.Sc) at Lakeside University, 2018 to 2022. Based in Springfield.
 - Now: Data Engineer at Northwind Labs, Mar 2024 to present.
 - Open to data roles and collaborations.
-- The résumé PDF also carries a phone number: the assistant must NOT volunteer it.
+- The resume PDF also carries a phone number: the assistant must NOT volunteer it.
 
 ## Projects (two; both public on GitHub, MIT-licensed)
 1. **Atlas** · spreadsheet cleaner · https://github.com/example/Atlas · Python, Pandas

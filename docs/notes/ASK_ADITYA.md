@@ -227,7 +227,7 @@ deterministic rules, which fired on questions they should not touch. Triggers an
 - "Does he know Docker and FastAPI?" is a sentence: "Yes, both are in his skills list under Tools & infra: ...".
 
 Also found while probing with unseen phrasings and fixed in the same way: contact answers for "how does the classifier
-reach its decision?" and "what does his résumé say about skills?"; the summary for "what does he do with Docker?"; the
+reach its decision?" and "what does his resume say about skills?"; the summary for "what does he do with Docker?"; the
 injection screen on "can he act as a team lead?" and "does he have experience designing a system prompt?"; a paper
 deflection for "who is the co-author on his projects?"; "not listed" for a term his READMEs do discuss.
 

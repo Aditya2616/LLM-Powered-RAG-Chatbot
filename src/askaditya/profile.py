@@ -453,7 +453,7 @@ class Profile:
             else "; ".join(picked)
         )
         note = (
-            " His résumé lists five of the seven; the portfolio lists all of them."
+            " His resume lists five of the seven; the portfolio lists all of them."
             if picked is items and re.search(r"r[ée]sum[ée]( PDF)? lists five", text, re.I)
             else ""
         )

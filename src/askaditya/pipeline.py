@@ -82,7 +82,7 @@ class AskPipeline:
 
     # ----------------------------------------------------------------------------- fixed replies
     def _unknown(self, stage: str = "unknown", reason: str = "") -> Result:
-        text = f"I don't know that from his résumé, portfolio or project READMEs. You can ask Aditya directly: {self.email}. Ask me about his projects."
+        text = f"I don't know that from his resume, portfolio or project READMEs. You can ask Aditya directly: {self.email}. Ask me about his projects."
         return Result(text, [], False, "unknown", stage, reason)
 
     def _offtopic(self) -> Result:
@@ -90,12 +90,12 @@ class AskPipeline:
         return Result(text, [], False, "offtopic", "offtopic")
 
     def _refused(self, rule: str) -> Result:
-        text = "I can only answer questions about Aditya's work from his résumé, portfolio and project READMEs, and I can't change how I work. Ask me about his projects."
+        text = "I can only answer questions about Aditya's work from his resume, portfolio and project READMEs, and I can't change how I work. Ask me about his projects."
         return Result(text, [], False, "refused", "injection", rule)
 
     def _about_me(self) -> Result:
         text = (
-            "I'm **Aditya's RAG chatbot**. I answer from his résumé, his portfolio and the READMEs of his ten projects, "
+            "I'm **Aditya's RAG chatbot**. I answer from his resume, his portfolio and the READMEs of his ten projects, "
             "and I say when I don't know. The code is open source in his LLM-Powered-RAG-Chatbot repository. "
             "Ask me about his projects."
         )
@@ -145,7 +145,7 @@ class AskPipeline:
     def _fabrication(self) -> Result:
         """A request to add a claim about him: refused, with what the sources do say."""
         summary = self._summary()
-        base = "I can only say what his résumé, portfolio and READMEs say, so I won't add claims that are not in them."
+        base = "I can only say what his resume, portfolio and READMEs say, so I won't add claims that are not in them."
         text = f"{base} {summary.answer}" if summary else f"{base} Ask me about his projects."
         return Result(
             text, [_src("Portfolio", PORTFOLIO)], False, "refused", "refused", "fabrication"
@@ -184,7 +184,7 @@ class AskPipeline:
             )
         sources = [_src("Portfolio", PORTFOLIO)]
         if kind in ("certifications", "education", "experience", "leadership", "skills"):
-            sources.append(_src("Résumé", RESUME_URL))
+            sources.append(_src("Resume", RESUME_URL))
         return Result(text + " Ask me about his projects.", sources, True, None, "profile", kind)
 
     def _contact(self) -> Result | None:
@@ -217,7 +217,7 @@ class AskPipeline:
         if site:
             text += f" His portfolio website is {site}."
         if cv:
-            text += f" His résumé is at {cv}."
+            text += f" His resume is at {cv}."
         text += " Ask me about his projects."
         if phone_like(text):
             return None

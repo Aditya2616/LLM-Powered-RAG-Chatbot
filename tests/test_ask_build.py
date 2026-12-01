@@ -47,7 +47,7 @@ def test_the_phone_number_never_enters_the_index(tmp_path):
     assert "98765" not in raw and "43210" not in raw
     chunks_text = " ".join(c["text"] for c in AskIndex.load(tmp_path / "idx").chunks)
     assert not b.phone_like(chunks_text.replace(chr(10), " "))
-    resume = [c for c in AskIndex.load(tmp_path / "idx").chunks if c["title"] == "Résumé"]
+    resume = [c for c in AskIndex.load(tmp_path / "idx").chunks if c["title"] == "Resume"]
     assert resume and "sam.rivera@example.test" in " ".join(c["text"] for c in resume)
 
 

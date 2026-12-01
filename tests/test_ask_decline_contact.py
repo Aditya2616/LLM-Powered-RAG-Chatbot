@@ -79,7 +79,7 @@ def test_the_retry_is_counted_in_the_budgets(index):
         "How can I contact Sam?",
         "What is his email address?",
         "Where can I find his LinkedIn?",
-        "Link to his résumé please",
+        "Link to his resume please",
         "How do I reach him?",
         "Give me his GitHub profile",
     ],

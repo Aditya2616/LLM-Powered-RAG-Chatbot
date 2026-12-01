@@ -640,7 +640,7 @@ _ABOUT_CONTENT = re.compile(
 
 
 def is_contact_question(question: str) -> bool:
-    """How to reach him (email, LinkedIn, GitHub, résumé link): answered from the Contact passage, no model."""
+    """How to reach him (email, LinkedIn, GitHub, resume link): answered from the Contact passage, no model."""
     q = question.lower()
     if re.search(
         r"\b(latest|most recent|newest|on his (cv|r[eé]sum[eé])|in his (cv|r[eé]sum[eé]))\b", q
@@ -656,7 +656,7 @@ def is_contact_question(question: str) -> bool:
         question,
         re.I,
     ):
-        return False  # "what does his résumé say about skills?" asks about its content, not for the link
+        return False  # "what does his resume say about skills?" asks about its content, not for the link
     # "how does the classifier reach its decision?" is about a project; "how can I reach him?" is not
     if re.match(r"\s*(how|where|best way)", m.group(0), re.I) and not re.search(
         r"\b(i|we|me|us|to|can|could|should|may|way|him|his|aditya|author|developer|owner|creator)\b",

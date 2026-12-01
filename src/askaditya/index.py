@@ -107,7 +107,7 @@ def contextual_query(question: str, history: list[dict]) -> str:
 
 LEAD_BOOST = 2.0  # README lead sections (no "A > B" path) hold the summary and the headline numbers
 PROJECT_BOOST = 1.2  # other chunks of a README the visitor named
-PROFILE_BOOST = 1.5  # résumé and portfolio chunks when no project is named
+PROFILE_BOOST = 1.5  # resume and portfolio chunks when no project is named
 
 BOILERPLATE = re.compile(r"(Quickstart|Reproduce|Layout|Credits|Licen[cs]e)", re.I)
 BOILERPLATE_FACTOR = 0.6
@@ -116,7 +116,7 @@ SIDE_SECTION = re.compile(
 )
 SIDE_FACTOR = 0.6
 
-PROFILE_TITLES = {"Portfolio", "Résumé"}
+PROFILE_TITLES = {"Portfolio", "Resume"}
 TABLE_BOOST = (
     1.8  # a whole results table, for "best / highest / lowest" questions about a named project
 )

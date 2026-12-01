@@ -2,7 +2,7 @@
 
     python scripts/build_ask_index.py --resume Aditya_Jain_Resume.pdf --corpus corpus.md --readmes ../ProjectA ../ProjectB
 
-Reads the résumé (PDF), the exported portfolio corpus (Markdown) and each project README, cleans them,
+Reads the resume (PDF), the exported portfolio corpus (Markdown) and each project README, cleans them,
 removes phone numbers at ingestion, chunks them with this repository's own splitter, and writes
 ``index.json`` and ``VERSION`` (date plus a SHA-256 for every source file) into an output directory that
 is git-ignored and included in the deployment bundle. The sources themselves never enter git.
@@ -259,7 +259,7 @@ def read_resume(pdf: Path) -> list[Section]:
     text = strip_phones(text)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r"\|\s*\|", "|", text).replace(" |  |", " |")
-    return [Section("Résumé", RESUME_URL, "Résumé", text.strip())]
+    return [Section("Resume", RESUME_URL, "Resume", text.strip())]
 
 
 FALSE_CLAIM = re.compile(r"^- (?P<claim>.+?) \((?P<truth>[^()]*)\)\.?\s*$")
@@ -271,7 +271,7 @@ def read_corpus(md_path: Path, platform: str) -> tuple[list[Section], list[dict]
     raw = raw.split("\n## ", 1)[1]
     raw = "## " + raw
     raw = re.sub(r"\n\s*\(NOTE:.*?\)\n", "\n", raw, flags=re.S)
-    raw = re.sub(r"\n- The résumé PDF also carries a phone number[^\n]*", "", raw)
+    raw = re.sub(r"\n- The resume PDF also carries a phone number[^\n]*", "", raw)
     traps: list[dict] = []
     lines = []
     in_false = False
@@ -384,9 +384,9 @@ def build(
             }
         )
     profile = [{"section": s.section, "text": s.text} for s in corpus_sections]
-    leaked = [it["id"] for it in items if phone_like(it["text"]) and it["title"] == "Résumé"]
+    leaked = [it["id"] for it in items if phone_like(it["text"]) and it["title"] == "Resume"]
     if leaked:
-        raise RuntimeError(f"phone-like digit runs survived in résumé chunks {leaked}")
+        raise RuntimeError(f"phone-like digit runs survived in resume chunks {leaked}")
     out_dir.mkdir(parents=True, exist_ok=True)
     sources = {"resume": sha256(resume), "corpus": sha256(corpus)}
     sources["platform_name"] = (

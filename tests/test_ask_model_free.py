@@ -20,7 +20,7 @@ CHUNKS = [
         "section": "Contact",
         "text": (
             "- Email (preferred): me@example.test\n- LinkedIn: https://l.test/in/me\n"
-            "- GitHub: https://github.com/me\n- Résumé: https://p.test/cv.pdf\n- Portfolio: https://p.test"
+            "- GitHub: https://github.com/me\n- Resume: https://p.test/cv.pdf\n- Portfolio: https://p.test"
         ),
     },
 ]
