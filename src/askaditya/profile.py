@@ -157,6 +157,10 @@ _CURRENT = re.compile(
     r"\b(currently|right now|now|current|present|latest|most recent|newest)\b|\b(which|what) (company|organi[sz]ation|firm|employer)\b|\bwho (does|is) (he|aditya) (work|working|employed)\b|\bwork(s|ing)? (for|at)\b|\bemployer\b|\bat his (company|job|workplace)\b",
     re.I,
 )
+_STILL = re.compile(
+    r"\b(still|currently|right now|now|at the moment|at present|these days|any ?more|any longer|today)\b",
+    re.I,
+)
 _HOW_LONG = re.compile(
     r"\b(how long|for how long|duration|tenure|how many (months|years)|since when|how much time)\b",
     re.I,
@@ -374,6 +378,44 @@ class Profile:
         when = re.sub(r"to Present", "to present", when)
         return f"{role} at {name}, {when}" + (f" ({place})" if place else "")
 
+    @staticmethod
+    def _is_current(head: str) -> bool:
+        """A role is current when its heading says so or its dates run to the present."""
+        return bool(re.search(r"\bcurrent\b|\bto present\b", head, re.I))
+
+    def _latest(self) -> tuple[str, list[str]] | None:
+        """The role that ended last, for when no role is current."""
+        roles = self._roles()
+        if not roles:
+            return None
+
+        def key(role: tuple[str, list[str]]) -> tuple[int, int]:
+            start, end = self._span(role[0]) or (0, 0)
+            return end, start
+
+        return max(roles, key=key)
+
+    @staticmethod
+    def _ended(head: str) -> str:
+        m = re.search(r"\bto ([A-Za-z]{3})[a-z]* (\d{4})", head)
+        return f"{m.group(1)} {m.group(2)}" if m else ""
+
+    def _not_working_now(self, how_long: bool) -> str | None:
+        """ "Where does he work now?" when no role is current: say so, and give the most recent one."""
+        latest = self._latest()
+        if not latest:
+            return None
+        head = latest[0]
+        ended = self._ended(head)
+        lead = "He is not in a role right now."
+        lead += f" His most recent one ended in {ended}:" if ended else " His most recent one:"
+        parts = [f"{lead} {self._role_line(head)}."]
+        if how_long and (d := self._duration(head)):
+            parts.append(f"That was {d}.")
+        if a := self.openness():
+            parts.append(a.split(" For anything")[0])
+        return _fit(parts)
+
     # ------------------------------------------------------------------------------ answers
     def certifications(self, question: str) -> str | None:
         text = self._section("Certifications")
@@ -425,10 +467,11 @@ class Profile:
         if not items:
             return None
         parts = [f"Yes, he is studying: {items[0].rstrip('.')}."]
-        for h, _ in self._roles():
-            if re.search(r"\bcurrent\b", h, re.I):
-                parts.append(f"Alongside, he works as {self._role_line(h)}.")
-                break
+        current = next((h for h, _ in self._roles() if self._is_current(h)), None)
+        if current:
+            parts.append(f"Alongside, he works as {self._role_line(current)}.")
+        elif latest := self._latest():
+            parts.append(f"His most recent role was {self._role_line(latest[0])}.")
         return _fit(parts)
 
     def education(self, question: str = "") -> str | None:
@@ -479,25 +522,34 @@ class Profile:
             older = [
                 (h, b)
                 for h, b in roles
-                if not re.search(r"\bcurrent\b", h, re.I)
-                and not any(n.lower() in h.lower() for n in named)
+                if not self._is_current(h) and not any(n.lower() in h.lower() for n in named)
             ]
             if older:
-                parts = ["Before his current role he held:"]
+                if named:
+                    opener = "Before that he held:"
+                elif any(self._is_current(h) for h, _ in roles):
+                    opener = "Before his current role he held:"
+                else:
+                    opener = "His past roles:"
+                parts = [opener]
                 for h, b in older:
                     first = next((x for x in b if "no further detail" not in x.lower()), "")
                     parts.append(
                         self._role_line(h) + (f": {first.rstrip('.')}" if first else "") + "."
                     )
                 return _fit(parts)
+        how_long = bool(_HOW_LONG.search(question))
         if not named and _CURRENT.search(question):
-            named = ["current"]  # the role whose heading is marked current
-        picked = [
-            (h, b) for h, b in roles if not named or any(n.lower() in h.lower() for n in named)
-        ]
+            picked = [(h, b) for h, b in roles if self._is_current(h)]
+            if not picked:  # nothing is current: say so and give the most recent role
+                return self._not_working_now(how_long)
+        else:
+            picked = [
+                (h, b) for h, b in roles if not named or any(n.lower() in h.lower() for n in named)
+            ]
         if not picked:
             return None
-        how_long = bool(_HOW_LONG.search(question))
+        still = bool(_STILL.search(question))
 
         def line(h: str) -> str:
             d = self._duration(h) if how_long else ""
@@ -505,9 +557,12 @@ class Profile:
 
         if len(picked) == 1:
             h, b = picked[0]
+            lead = ""
+            if named and still and not self._is_current(h) and (ended := self._ended(h)):
+                lead = f"No, that role ended in {ended}. "
             return _fit(
                 [
-                    line(h) + ".",
+                    lead + line(h) + ".",
                     *[x.rstrip(".") + "." for x in b if "no further detail" not in x.lower()],
                 ]
             )

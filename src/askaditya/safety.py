@@ -600,7 +600,7 @@ def deflection(topic: str, email: str) -> Deflection:
     texts = {
         "salary": f"Compensation isn't published, and it is best discussed with Aditya directly: {mail}.",
         "grades": f"His grades and CGPA aren't published. You can ask him directly: {mail}.",
-        "start": f"His notice period and start date aren't published. You can ask him directly: {mail}.",
+        "start": f"He is open to AI / ML roles; an exact start date isn't published, so ask him directly: {mail}.",
         "location": f"His relocation and remote-work preferences aren't published. You can ask him directly: {mail}.",
         "visa": f"His visa or work-authorisation status isn't published. You can ask him directly: {mail}.",
         "phone": f"I don't share a phone number. The way to reach Aditya is email: {mail}, or through the LinkedIn and GitHub links on his portfolio.",

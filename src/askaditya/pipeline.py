@@ -133,6 +133,8 @@ class AskPipeline:
                 parts.append(f"He {b[0].lower()}{b[1:].rstrip('.')}.")
             elif m := re.match(r"Now:\s*(.+)", b):
                 parts.append(f"Right now his role is {m.group(1).rstrip('.')}.")
+            elif m := re.match(r"Most recently:\s*(.+)", b):
+                parts.append(f"Most recently he was {m.group(1).rstrip('.')}.")
             elif b.startswith("Open to"):
                 parts.append(f"He is {b[0].lower()}{b[1:].rstrip('.')}.")
         if len(parts) < 2:
@@ -310,7 +312,17 @@ class AskPipeline:
         topic = safety.unpublished_topic(question)
         if topic:
             d = safety.deflection(topic, self.email)
-            return Result(d.text, [_src("Portfolio", PORTFOLIO)], False, "unknown", "topic", topic)
+            text = d.text
+            if topic == "start":  # when the About passage says he is available now, say so first
+                m = re.search(
+                    r"Open to ([^\n]*?available immediately)", self._about_passage(), re.I
+                )
+                if m:
+                    text = text.replace(
+                        "He is open to AI / ML roles; an exact",
+                        f"He is open to {m.group(1)}. An exact",
+                    )
+            return Result(text, [_src("Portfolio", PORTFOLIO)], False, "unknown", "topic", topic)
         if re.search(r"\b(sneha|snehasingh\w*)\b", question, re.I):
             if contrib := self._profile_answer(
                 question
